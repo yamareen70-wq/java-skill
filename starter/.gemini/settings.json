@@ -1,0 +1,78 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python tools/enforce.py hook context gemini",
+            "timeout": 30000,
+            "name": "android-learning-SessionStart"
+          }
+        ]
+      }
+    ],
+    "BeforeAgent": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python tools/enforce.py hook context gemini",
+            "timeout": 30000,
+            "name": "android-learning-BeforeAgent"
+          }
+        ]
+      }
+    ],
+    "BeforeTool": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python tools/enforce.py hook pre gemini",
+            "timeout": 30000,
+            "name": "android-learning-BeforeTool"
+          }
+        ],
+        "matcher": ".*"
+      }
+    ],
+    "AfterTool": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python tools/enforce.py hook post gemini",
+            "timeout": 600000,
+            "name": "android-learning-AfterTool"
+          }
+        ],
+        "matcher": ".*"
+      }
+    ],
+    "AfterAgent": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python tools/enforce.py hook stop gemini",
+            "timeout": 30000,
+            "name": "android-learning-AfterAgent"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python tools/enforce.py hook end gemini",
+            "timeout": 1000,
+            "name": "android-learning-SessionEnd"
+          }
+        ]
+      }
+    ]
+  }
+}

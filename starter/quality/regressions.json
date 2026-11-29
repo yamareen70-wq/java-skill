@@ -1,0 +1,1 @@
+{"schema":1,"rules":[{"id":"xml-well-formed","glob":"app/src/main/res/**/*.xml","kind":"xml-valid","good":"<resources/>","bad":"<resources>"}]}

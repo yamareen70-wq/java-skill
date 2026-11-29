@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">المظهر</string>
+    <string name="theme">الثيم</string>
+    <string name="language">اللغة</string>
+    <string name="automatic">تلقائي</string>
+    <string name="light">فاتح</string>
+    <string name="dark">داكن</string>
+    <string name="arabic">العربية</string>
+    <string name="english">الإنجليزية</string>
+    <string name="palettes">لوحات الألوان</string>
+    <string name="reset">إعادة ضبط المظهر</string>
+    <string name="palette_sky">السماء</string>
+    <string name="palette_slate_rose">الوردي الرمادي</string>
+    <string name="palette_berry_night">التوت الليلي</string>
+    <string name="palette_neon_violet">البنفسجي النيون</string>
+    <string name="palette_pure_black">الأسود الخالص</string>
+    <string name="palette_ocean_blue">الأزرق البحري</string>
+    <string name="palette_leaf">الأخضر الورقي</string>
+    <string name="palette_charcoal_blue">الأزرق الفحمي</string>
+    <string name="palette_amber_navy">الكهرماني الكحلي</string>
+    <string name="palette_berry_day">التوت النهاري</string>
+    <string name="palette_jade_night">اليشم الليلي</string>
+    <string name="palette_forest_night">الغابة الليلية</string>
+</resources>

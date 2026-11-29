@@ -1,0 +1,33 @@
+V3.1 local tests; no Android or actual JaCoCo/PIT execution.
+Combined suite timed out after learning PASS; other suites were run separately.
+Final API/autonomous/static checks passed; enforcement fixture was run before final small changes (see VALIDATION.md).
+
+=== api ===
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+Indexed 1 archives, 13 declared JVM methods/constructors/initializers
+PASS: real javac class declarations, overloads, arrays, generics, exceptions, constructors, visibility, inheritance candidates, AAR/CLI; fresh report, scope, threshold, error and tamper fixtures. No Gradle report generation tested.
+
+=== autonomous ===
+warning: [options] source value 8 is obsolete and will be removed in a future release
+warning: [options] target value 8 is obsolete and will be removed in a future release
+warning: [options] To suppress warnings about obsolete options, use -Xlint:-options.
+3 warnings
+PASS: exact JUnit identity, stale/missing/skipped/tampered evidence, Git regression baseline, AAR metadata, role contrast, scoped project memory, coverage/mutation parsing, bad wrapper rejection, release archives and review artifacts (fixtures only)
+
+=== enforcement ===
+PASS: install, native context payloads, missing session, fake gate rejection, automatic XML incident, recovery/promotion, stop, actual Git commit rejection, pre-push ref check, stale/untracked rejection and blocked state. Gradle fixture only.
+
+=== intelligence ===
+PASS synthetic image comparison (no device)
+PASS quality lint, permanent rule positive/negative fixtures, incomplete review rejection, concurrent SQLite preferences/audit, pin check and missing-wrapper rejection
+
+=== release ===
+PASS signed bundle and tamper rejection
+PASS authenticated encryption and tamper rejection
+PASS requirements/stale evidence, JUnit missing/skipped, bounded repair/rollback/concurrent rejection, migration conflicts, 24 XML snippets, missing-wrapper failure
+
+=== final static ===
+PASS: 41 Python, 10 JSON, 44 XML, 2 YAML; generated relocated app/profile; smoke requirements and static checks.

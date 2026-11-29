@@ -1,0 +1,5 @@
+/.skill-learning/
+**/__pycache__/
+*.pyc
+/learning/knowledge.sqlite3*
+/learning/project-memory.sqlite3*

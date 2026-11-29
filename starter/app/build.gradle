@@ -1,0 +1,36 @@
+plugins { id 'com.android.application'; id 'jacoco' }
+android {
+    namespace 'skill.template'
+    compileSdk 35
+    defaultConfig { applicationId 'skill.template'; minSdk 23; targetSdk 35; versionCode 1; versionName '1.0.0'; testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner' }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.core:core:1.16.0'
+    implementation 'com.google.android.material:material:1.14.0'
+}
+
+apply from: "test-quality.gradle"
+
+// Resolve real AARs, not web snippets or guessed version metadata.
+tasks.register('auditResolvedAars') {
+    dependsOn 'checkDebugAarMetadata', 'checkReleaseAarMetadata'
+    doLast {
+        def artifacts = (configurations.debugRuntimeClasspath.resolvedConfiguration.resolvedArtifacts + configurations.debugCompileClasspath.resolvedConfiguration.resolvedArtifacts + configurations.releaseRuntimeClasspath.resolvedConfiguration.resolvedArtifacts + configurations.releaseCompileClasspath.resolvedConfiguration.resolvedArtifacts).findAll { it.file.name.endsWith('.aar') || it.file.name.endsWith('.jar') }.unique { it.file.absolutePath }
+        if (!artifacts.any { it.moduleVersion.id.group == 'com.google.android.material' && it.name == 'material' && it.moduleVersion.id.version == '1.14.0' }) {
+            throw new GradleException('Pinned Material AAR not resolved')
+        }
+        def output = layout.buildDirectory.file('reports/skill/aar-paths.txt').get().asFile
+        output.parentFile.mkdirs()
+        output.text = (artifacts.collect { it.file.absolutePath } + android.bootClasspath.findAll { it.name.endsWith('.jar') }.collect { it.absolutePath }).unique().sort().join('\n') + '\n'
+        project.exec {
+            workingDir rootProject.projectDir
+            commandLine(System.getenv('SKILL_PYTHON') ?: 'python', 'tools/api_index.py', 'audit', '--list', output.absolutePath)
+        }
+    }
+}

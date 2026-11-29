@@ -1,0 +1,12 @@
+// Guard all app preBuild variants. CI runs its own independent Gradle tasks.
+project(':app') {
+    tasks.register('learningBuildEntry', Exec) {
+        workingDir rootProject.projectDir
+        commandLine((System.getenv('SKILL_PYTHON') ?: 'python'), 'tools/enforce.py', 'build-entry')
+    }
+    plugins.withId('com.android.application') {
+        tasks.configureEach { task ->
+            if (task.name == 'preBuild') task.dependsOn('learningBuildEntry')
+        }
+    }
+}

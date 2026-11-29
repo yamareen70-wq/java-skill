@@ -1,0 +1,5 @@
+#!/bin/sh
+# Project-specific verified launcher (not the upstream Gradle shell script).
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec "${SKILL_PYTHON:-python3}" "$ROOT/tools/gradle_launch.py" "$@"

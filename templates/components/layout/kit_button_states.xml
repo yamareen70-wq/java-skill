@@ -1,0 +1,6 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/space_medium">
+<com.google.android.material.button.MaterialButton android:id="@+id/kit_state_action" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.App.Button.Medium" android:text="@string/kit_action"/>
+<com.google.android.material.button.MaterialButton android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/Widget.App.Button.Medium" android:text="@string/kit_secondary" android:enabled="false"/>
+<com.google.android.material.progressindicator.CircularProgressIndicator android:id="@+id/kit_state_progress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:indeterminate="true" android:visibility="gone" android:contentDescription="@string/kit_loading"/>
+<com.google.android.material.textview.MaterialTextView android:id="@+id/kit_state_message" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" android:textAppearance="?attr/textAppearanceBodyMedium" android:accessibilityLiveRegion="polite"/>
+</LinearLayout>

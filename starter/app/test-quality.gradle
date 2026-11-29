@@ -1,0 +1,92 @@
+// Java/XML Android unit-test reports; do not enable AGP bytecode coverage simultaneously.
+import org.gradle.testing.jacoco.tasks.JacocoReport
+import org.gradle.testing.jacoco.plugins.JacocoTaskExtension
+import org.gradle.api.tasks.testing.Test
+import org.gradle.api.tasks.compile.JavaCompile
+import groovy.json.JsonSlurper
+
+jacoco { toolVersion = '0.8.12' }
+configurations { skillPit { canBeConsumed = false; canBeResolved = true } }
+dependencies {
+    skillPit 'org.pitest:pitest-command-line:1.17.4'
+    skillPit 'junit:junit:4.13.2'
+}
+
+def profileFile = rootProject.file('quality/test-quality.json')
+def profile = providers.provider { new JsonSlurper().parse(profileFile) }
+def reportRoot = layout.buildDirectory.dir('reports/skill')
+def mainClasses = providers.provider { tasks.named('compileDebugJavaWithJavac', JavaCompile).get().destinationDirectory.get().asFile }
+def unitTask = providers.provider { tasks.named('testDebugUnitTest', Test).get() }
+def excludes = ['**/R.class', '**/R$*.class', '**/BuildConfig.class', '**/Manifest.class', '**/Manifest$*.class']
+
+tasks.withType(Test).configureEach { t ->
+    if (t.name == 'testDebugUnitTest') {
+        t.extensions.configure(JacocoTaskExtension) { ext ->
+            ext.destinationFile = layout.buildDirectory.file('jacoco/skill-debug.exec').get().asFile
+        }
+    }
+}
+
+tasks.register('skillJacocoReport', JacocoReport) {
+    group = 'verification'
+    description = 'Run Android local unit tests and generate XML/HTML JaCoCo coverage.'
+    dependsOn 'testDebugUnitTest'
+    classDirectories.setFrom(mainClasses.map { dir -> fileTree(dir: dir, exclude: excludes) })
+    sourceDirectories.setFrom(android.sourceSets.main.java.srcDirs)
+    executionData.setFrom(layout.buildDirectory.file('jacoco/skill-debug.exec'))
+    reports {
+        xml.required.set(true)
+        xml.outputLocation.set(reportRoot.map { it.file('jacoco/jacoco.xml') })
+        html.required.set(true)
+        html.outputLocation.set(reportRoot.map { it.dir('jacoco/html') })
+        csv.required.set(false)
+    }
+    doFirst {
+        if (!executionData.files.every { it.isFile() && it.length() > 0 }) throw new GradleException('Missing JaCoCo execution data')
+        if (classDirectories.files.empty) throw new GradleException('No compiled Java classes for coverage')
+    }
+}
+
+tasks.register('skillPitReport', JavaExec) {
+    group = 'verification'
+    description = 'Run PIT against explicit JVM-testable Android Java logic; not instrumentation tests.'
+    dependsOn 'testDebugUnitTest'
+    // PIT reads original javac output, not JaCoCo-instrumented classes.
+    classpath = configurations.skillPit
+    mainClass.set('org.pitest.mutationtest.commandline.MutationCoverageReport')
+    workingDir projectDir
+    maxHeapSize = '1g'
+    outputs.upToDateWhen { false }
+    doFirst {
+        def cfg = profile.get()
+        def targets = cfg.mutation.target_classes
+        def tests = cfg.mutation.target_tests
+        if (!targets || !tests) throw new GradleException('PIT requires explicit production and test class patterns')
+        def classes = mainClasses.get()
+        def unit = unitTask.get()
+        // Use the AGP unit-test runtime (includes compiled tests, R and transformed dependencies).
+        def runtime = files(classes, unit.testClassesDirs, unit.classpath).files.findAll { it.exists() }
+        if (runtime.any { it.name.endsWith('.aar') || it.absolutePath.contains('\n') || it.absolutePath.contains('\r') } || classes.absolutePath.contains(',')) throw new GradleException('PIT requires a resolved JVM classpath and supported source/output paths')
+        def sources = android.sourceSets.main.java.srcDirs.findAll { it.isDirectory() }
+        if (sources.empty || sources.any { it.absolutePath.contains(',') }) throw new GradleException('Missing/unsupported source paths')
+        def dest = reportRoot.get().dir('pit').asFile
+        project.delete(dest)
+        // A file avoids Windows command-line length limits for the Android runtime classpath.
+        def cpFile = layout.buildDirectory.file('reports/skill/pit-classpath.txt').get().asFile
+        cpFile.parentFile.mkdirs()
+        cpFile.setText(runtime.collect { it.absolutePath }.join('\n') + '\n', java.nio.charset.Charset.defaultCharset().name())
+        args = ['--reportDir', dest.absolutePath, '--targetClasses', targets.join(','), '--targetTests', tests.join(','),
+                '--sourceDirs', sources.collect { it.absolutePath }.join(','), '--classPathFile', cpFile.absolutePath,
+                '--includeLaunchClasspath=false', '--mutableCodePaths', classes.absolutePath, '--outputFormats', 'XML,HTML',
+                '--timestampedReports=false', '--failWhenNoMutations=true', '--threads', '2']
+    }
+}
+
+['Coverage': ['skillJacocoReport', 'coverage'], 'Mutation': ['skillPitReport', 'mutation']].each { suffix, config ->
+    tasks.register("skillVerify${suffix}", Exec) {
+        group = 'verification'
+        dependsOn config[0]
+        workingDir rootProject.projectDir
+        commandLine(System.getenv('SKILL_PYTHON') ?: 'python', 'tools/test_quality.py', 'verify', config[1])
+    }
+}

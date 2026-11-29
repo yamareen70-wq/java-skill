@@ -1,0 +1,5 @@
+{
+  "schema": 1,
+  "coverage": {"minimum": 0.0, "scope": "all compiled application Java classes except generated R/BuildConfig/Manifest"},
+  "mutation": {"minimum": 0.6, "target_classes": ["skill.template.design.AppPalette"], "target_tests": ["skill.template.design.AppPaletteTest"]}
+}

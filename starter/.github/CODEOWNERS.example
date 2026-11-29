@@ -1,0 +1,23 @@
+# Rename to CODEOWNERS and replace @OWNER with an independent reviewer/team.
+/.github/ @OWNER
+/.githooks/ @OWNER
+/.codex/ @OWNER
+/.claude/ @OWNER
+/.gemini/ @OWNER
+/.cursor/ @OWNER
+/tools/ @OWNER
+/AGENTS.md @OWNER
+/CLAUDE.md @OWNER
+/GEMINI.md @OWNER
+/learning-enforcement.gradle @OWNER
+/build.gradle @OWNER
+/app/build.gradle @OWNER
+/settings.gradle @OWNER
+/gradle.properties @OWNER
+/gradle/ @OWNER
+/quality/ @OWNER
+/app/src/test/ @OWNER
+/app/src/androidTest/ @OWNER
+/gradlew @OWNER
+/gradlew.bat @OWNER
+/app/test-quality.gradle @OWNER

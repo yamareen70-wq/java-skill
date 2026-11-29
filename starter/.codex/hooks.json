@@ -1,0 +1,77 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$(git rev-parse --show-toplevel)/tools/enforce.py\" hook context codex",
+            "timeout": 30,
+            "commandWindows": "python tools/enforce.py hook context codex"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$(git rev-parse --show-toplevel)/tools/enforce.py\" hook context codex",
+            "timeout": 30,
+            "commandWindows": "python tools/enforce.py hook context codex"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$(git rev-parse --show-toplevel)/tools/enforce.py\" hook pre codex",
+            "timeout": 30,
+            "commandWindows": "python tools/enforce.py hook pre codex"
+          }
+        ],
+        "matcher": ".*"
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$(git rev-parse --show-toplevel)/tools/enforce.py\" hook post codex",
+            "timeout": 600,
+            "commandWindows": "python tools/enforce.py hook post codex"
+          }
+        ],
+        "matcher": ".*"
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$(git rev-parse --show-toplevel)/tools/enforce.py\" hook stop codex",
+            "timeout": 30,
+            "commandWindows": "python tools/enforce.py hook stop codex"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python tools/enforce.py hook end codex",
+            "timeout": 3
+          }
+        ]
+      }
+    ]
+  }
+}

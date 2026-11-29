@@ -1,0 +1,213 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <style name="Widget.App.Button.XS" parent="Widget.Material3Expressive.Button">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Xsmall</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Outlined.XS" parent="Widget.Material3Expressive.Button.OutlinedButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Xsmall</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Text.XS" parent="Widget.Material3Expressive.Button.TextButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Xsmall</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Tonal.XS" parent="Widget.Material3Expressive.Button.TonalButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Xsmall</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Small" parent="Widget.Material3Expressive.Button">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Small</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Outlined.Small" parent="Widget.Material3Expressive.Button.OutlinedButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Small</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Text.Small" parent="Widget.Material3Expressive.Button.TextButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Small</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Tonal.Small" parent="Widget.Material3Expressive.Button.TonalButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Small</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Medium" parent="Widget.Material3Expressive.Button">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Medium</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Outlined.Medium" parent="Widget.Material3Expressive.Button.OutlinedButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Medium</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Text.Medium" parent="Widget.Material3Expressive.Button.TextButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Medium</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Tonal.Medium" parent="Widget.Material3Expressive.Button.TonalButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Medium</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Large" parent="Widget.Material3Expressive.Button">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Large</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Outlined.Large" parent="Widget.Material3Expressive.Button.OutlinedButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Large</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Text.Large" parent="Widget.Material3Expressive.Button.TextButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Large</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Tonal.Large" parent="Widget.Material3Expressive.Button.TonalButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Large</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.XL" parent="Widget.Material3Expressive.Button">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Xlarge</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Outlined.XL" parent="Widget.Material3Expressive.Button.OutlinedButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Xlarge</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Text.XL" parent="Widget.Material3Expressive.Button.TextButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Xlarge</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Tonal.XL" parent="Widget.Material3Expressive.Button.TonalButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Xlarge</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Card.Filled.XS" parent="Widget.Material3.CardView.Filled">
+        <item name="contentPadding">@dimen/card_padding_xs</item>
+        <item name="cardCornerRadius">@dimen/radius_xs</item>
+    </style>
+    <style name="Widget.App.Card.Outlined.XS" parent="Widget.Material3.CardView.Outlined">
+        <item name="contentPadding">@dimen/card_padding_xs</item>
+        <item name="cardCornerRadius">@dimen/radius_xs</item>
+    </style>
+    <style name="Widget.App.Card.Elevated.XS" parent="Widget.Material3.CardView.Elevated">
+        <item name="contentPadding">@dimen/card_padding_xs</item>
+        <item name="cardCornerRadius">@dimen/radius_xs</item>
+    </style>
+    <style name="Widget.App.IconButton.XS" parent="Widget.Material3Expressive.Button.IconButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.IconButton.Xsmall</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Card.Filled.Small" parent="Widget.Material3.CardView.Filled">
+        <item name="contentPadding">@dimen/card_padding_small</item>
+        <item name="cardCornerRadius">@dimen/radius_small</item>
+    </style>
+    <style name="Widget.App.Card.Outlined.Small" parent="Widget.Material3.CardView.Outlined">
+        <item name="contentPadding">@dimen/card_padding_small</item>
+        <item name="cardCornerRadius">@dimen/radius_small</item>
+    </style>
+    <style name="Widget.App.Card.Elevated.Small" parent="Widget.Material3.CardView.Elevated">
+        <item name="contentPadding">@dimen/card_padding_small</item>
+        <item name="cardCornerRadius">@dimen/radius_small</item>
+    </style>
+    <style name="Widget.App.IconButton.Small" parent="Widget.Material3Expressive.Button.IconButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.IconButton.Small</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Card.Filled.Medium" parent="Widget.Material3.CardView.Filled">
+        <item name="contentPadding">@dimen/card_padding_medium</item>
+        <item name="cardCornerRadius">@dimen/radius_medium</item>
+    </style>
+    <style name="Widget.App.Card.Outlined.Medium" parent="Widget.Material3.CardView.Outlined">
+        <item name="contentPadding">@dimen/card_padding_medium</item>
+        <item name="cardCornerRadius">@dimen/radius_medium</item>
+    </style>
+    <style name="Widget.App.Card.Elevated.Medium" parent="Widget.Material3.CardView.Elevated">
+        <item name="contentPadding">@dimen/card_padding_medium</item>
+        <item name="cardCornerRadius">@dimen/radius_medium</item>
+    </style>
+    <style name="Widget.App.IconButton.Medium" parent="Widget.Material3Expressive.Button.IconButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.IconButton.Medium</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Card.Filled.Large" parent="Widget.Material3.CardView.Filled">
+        <item name="contentPadding">@dimen/card_padding_large</item>
+        <item name="cardCornerRadius">@dimen/radius_large</item>
+    </style>
+    <style name="Widget.App.Card.Outlined.Large" parent="Widget.Material3.CardView.Outlined">
+        <item name="contentPadding">@dimen/card_padding_large</item>
+        <item name="cardCornerRadius">@dimen/radius_large</item>
+    </style>
+    <style name="Widget.App.Card.Elevated.Large" parent="Widget.Material3.CardView.Elevated">
+        <item name="contentPadding">@dimen/card_padding_large</item>
+        <item name="cardCornerRadius">@dimen/radius_large</item>
+    </style>
+    <style name="Widget.App.IconButton.Large" parent="Widget.Material3Expressive.Button.IconButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.IconButton.Large</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Card.Filled.XL" parent="Widget.Material3.CardView.Filled">
+        <item name="contentPadding">@dimen/card_padding_xl</item>
+        <item name="cardCornerRadius">@dimen/radius_xl</item>
+    </style>
+    <style name="Widget.App.Card.Outlined.XL" parent="Widget.Material3.CardView.Outlined">
+        <item name="contentPadding">@dimen/card_padding_xl</item>
+        <item name="cardCornerRadius">@dimen/radius_xl</item>
+    </style>
+    <style name="Widget.App.Card.Elevated.XL" parent="Widget.Material3.CardView.Elevated">
+        <item name="contentPadding">@dimen/card_padding_xl</item>
+        <item name="cardCornerRadius">@dimen/radius_xl</item>
+    </style>
+    <style name="Widget.App.IconButton.XL" parent="Widget.Material3Expressive.Button.IconButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.IconButton.Xlarge</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Elevated.XS" parent="Widget.Material3Expressive.Button.ElevatedButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Xsmall</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Elevated.Small" parent="Widget.Material3Expressive.Button.ElevatedButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Small</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Elevated.Medium" parent="Widget.Material3Expressive.Button.ElevatedButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Medium</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Elevated.Large" parent="Widget.Material3Expressive.Button.ElevatedButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Large</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+    <style name="Widget.App.Button.Elevated.XL" parent="Widget.Material3Expressive.Button.ElevatedButton">
+        <item name="materialSizeOverlay">@style/SizeOverlay.Material3Expressive.Button.Xlarge</item>
+        <item name="android:minHeight">@dimen/touch_target_min</item>
+        <item name="android:minWidth">@dimen/touch_target_min</item>
+    </style>
+</resources>

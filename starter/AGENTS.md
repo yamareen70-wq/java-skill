@@ -1,0 +1,11 @@
+# Android project agent instructions
+Use the installed `android-java-xml` skill (Java/XML Material 3 Expressive). Its `references/self-learning.md` P0 workflow applies before any edit and after each change. Locate the installed skill and run its `scripts/learn.py` against this project. Read active lessons and preferences before planning. Do not commit `.skill-learning/`. Do not claim a build or learning update succeeded without evidence. Report inability to locate/write the skill or run required gates as a blocker. Current user instructions and platform safety take priority.
+
+## P0 enforcement
+Run `python tools/enforce.py finalize` before declaring success; it executes fixed Gradle gates, checks open incidents and validates current source. For each observed edit run `python tools/enforce.py run compile` unless the post-tool hook already did so. Hooks are installed via the skill installer and require owner trust. Never weaken controls or modify workflow, hooks, protected build integration, or journals to manufacture success. If blocked, use learn.py blocked and report limitations. Save explicit preferences with the installed learn.py; no raw prompts. Do not bypass Git hooks or use SKILL_CI outside CI. Owner-controlled GitHub rulesets and reviews are required for independent enforcement.
+
+P0: review applicable prior incidents before edits; preserve executable regression rules in quality/regressions.json and actual behavioral tests. Run tools/quality.py all. Report independent review/device validation only when performed. Do not modify quality guards without independent approval.
+
+P0 release workflow: read the installed skill's `references/release-workflow.md`. Track user requirements in `quality/requirements.json` with SHA-256 source/test evidence; run actual unit/device tests. Complete `.skill-learning/review.json` with current fingerprint and evidence. Use verified wrapper and fixed `tools/enforce.py finalize`; never fabricate or bypass. Use bounded repairs and approved portable rules.
+
+P0 V3: read references/autonomous.md from installed skill. Preserve prior tests, exact class/method evidence, current review artifact hashes, verified wrapper, release artifacts, project-scoped memory. Do not claim success if any required gate is blocked.

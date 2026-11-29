@@ -1,0 +1,50 @@
+{
+  "requirements": {
+    "status": "pending",
+    "evidence": "",
+    "reviewer": "same-agent",
+    "artifacts": []
+  },
+  "code": {
+    "status": "pending",
+    "evidence": "",
+    "reviewer": "same-agent",
+    "artifacts": []
+  },
+  "design": {
+    "status": "pending",
+    "evidence": "",
+    "reviewer": "same-agent",
+    "artifacts": []
+  },
+  "security": {
+    "status": "pending",
+    "evidence": "",
+    "reviewer": "same-agent",
+    "artifacts": []
+  },
+  "performance": {
+    "status": "pending",
+    "evidence": "",
+    "reviewer": "same-agent",
+    "artifacts": []
+  },
+  "localization": {
+    "status": "pending",
+    "evidence": "",
+    "reviewer": "same-agent",
+    "artifacts": []
+  },
+  "accessibility": {
+    "status": "pending",
+    "evidence": "",
+    "reviewer": "same-agent",
+    "artifacts": []
+  },
+  "learning": {
+    "status": "pending",
+    "evidence": "",
+    "reviewer": "same-agent",
+    "artifacts": []
+  }
+}

@@ -1,0 +1,20 @@
+package skill.template.design;
+import android.view.View;
+import androidx.annotation.StringRes;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.progressindicator.CircularProgressIndicator;
+import com.google.android.material.textview.MaterialTextView;
+public final class ActionStateBinder {
+    public enum State { DEFAULT, LOADING, DISABLED, ERROR, SUCCESS }
+    public static void render(MaterialButton action, CircularProgressIndicator progress, MaterialTextView message, State state, @StringRes int label, @StringRes int feedback) {
+        action.setText(label);
+        action.setEnabled(state != State.LOADING && state != State.DISABLED);
+        progress.setVisibility(state == State.LOADING ? View.VISIBLE : View.GONE);
+        boolean show = state == State.ERROR || state == State.SUCCESS;
+        if (show) message.setText(feedback);
+        message.setVisibility(show ? View.VISIBLE : View.GONE);
+        int role = state == State.ERROR ? com.google.android.material.R.attr.colorError : com.google.android.material.R.attr.colorOnSurface;
+        message.setTextColor(com.google.android.material.color.MaterialColors.getColor(message, role));
+    }
+    private ActionStateBinder() {}
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "preferences": [
+    {
+      "key": "ui.stack",
+      "value": "Java + XML, official Material 3 Expressive Views",
+      "scope": "skill",
+      "source": "Explicit user request",
+      "status": "active"
+    },
+    {
+      "key": "build.strategy",
+      "value": "Highest Material version with lowest documented compatible Gradle; verify actual build before changing pins",
+      "scope": "skill",
+      "source": "Explicit user request",
+      "status": "active"
+    },
+    {
+      "key": "ui.sizing",
+      "value": "Semantic size categories and centralized design tokens; avoid literal sizes in screens",
+      "scope": "skill",
+      "source": "Explicit user request",
+      "status": "active"
+    },
+    {
+      "key": "ui.theme",
+      "value": "Preserve previous palette system; automatic, light and dark modes",
+      "scope": "skill",
+      "source": "Explicit user request",
+      "status": "active"
+    },
+    {
+      "key": "workflow.enforcement",
+      "value": "Mandatory P0 learning and independent verification; preserve explicit preferences and never bypass failed gates",
+      "scope": "skill",
+      "source": "Explicit user request",
+      "status": "active"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"><item android:id="@+id/kit_home" android:title="@string/kit_first" android:icon="@drawable/kit_home"/><item android:id="@+id/kit_settings" android:title="@string/kit_second" android:icon="@drawable/kit_settings"/></menu>

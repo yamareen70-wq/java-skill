@@ -1,0 +1,5 @@
+# Delivery and verification
+- Generate a new package, check relocated source path, manifest, Gradle namespace/applicationId, strings and resource references. Verify no remaining template namespace.
+- Run static check, then actual assembleDebug, lintDebug and unit tests. Add feature-specific tests; CI should run the exact commit using installed JDK 17 and Gradle 8.9.
+- Test API 23, 33 and 35+ devices, system/forced night changes, process death, locale persistence, independent palette selection, screen rotation, RTL, split-screen, font scaling (including 200%), keyboard and TalkBack. Review focus/contrast and 48dp targets in all states. Static contrast checks only cover selected solid-color pairs, not rendered ripple, disabled, overlay or system-bar behavior.
+- For refactors inspect all call sites, XML references and resources. No dead buttons, placeholder features, unnecessary permissions or hardcoded UI strings. Report any failing or skipped gates; never imply APK produced if it was not.

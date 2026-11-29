@@ -1,0 +1,2 @@
+#!/bin/sh
+exec "${SKILL_PYTHON:-python3}" "$(dirname "$0")/skill.py" "$@"
