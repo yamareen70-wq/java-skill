@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Replace this neutral template icon with the application's branding. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="@color/palette_sky_accent"
+        android:pathData="M12,2H36Q46,2 46,12V36Q46,46 36,46H12Q2,46 2,36V12Q2,2 12,2Z"/>
+    <path android:fillColor="@color/palette_ink_dark"
+        android:pathData="M20,12L8,24L20,36L23,33L14,24L23,15ZM28,12L25,15L34,24L25,33L28,36L40,24Z"/>
+</vector>

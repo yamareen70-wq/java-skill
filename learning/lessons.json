@@ -30,6 +30,21 @@
           "regression_gate": "test-resource-api.py: PASS CI-002"
         }
       ]
+    },
+    {
+      "id": "ci-003-kvm-acceleration",
+      "status": "verified",
+      "rule": "On ephemeral Linux CI runners provision KVM access, check actual acceleration before emulator startup, and explicitly require hardware acceleration rather than silently using unsupported software emulation.",
+      "scope": "Android emulator instrumentation on GitHub-hosted Linux",
+      "versions": "Android API 35 / pinned reactivecircus/android-emulator-runner v2",
+      "evidence": [
+        {
+          "ref": "github-actions:46290462196",
+          "verified_at": "2026-11-29T17:42:46Z",
+          "gate": "KVM acceleration, emulator boot and connectedDebugAndroidTest (1/1)",
+          "regression_gate": "check-ci-emulator.py: PASS CI-003"
+        }
+      ]
     }
   ]
 }

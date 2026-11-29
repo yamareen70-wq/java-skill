@@ -67,8 +67,8 @@ jobs:
           disable-linux-hw-accel: 'false'
           emulator-boot-timeout: 900
           script: python3 smoke-app/tools/ci-build.py device
-      - name: Preserve Lint diagnostics on failure
-        if: failure()
+      - name: Preserve Lint diagnostics
+        if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: android-lint-diagnostics
