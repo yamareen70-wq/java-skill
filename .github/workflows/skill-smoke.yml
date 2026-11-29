@@ -21,7 +21,19 @@ jobs:
           distribution: temurin
           java-version: '17'
       - run: python3 scripts/check-skill.py
-      - run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Set up Android SDK command-line tools
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+        with:
+          cmdline-tools-version: '12266719'
+          accept-android-sdk-licenses: 'true'
+          packages: 'platform-tools'
+      - name: Install and verify Android SDK 35
+        run: |
+          command -v sdkmanager
+          sdkmanager --version
+          sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar"
+          test -x "$ANDROID_HOME/build-tools/35.0.0/aapt2"
       - run: python3 scripts/generate-project.py smoke-app --package com.example.smoketest --name SmokeTest
       - run: python3 scripts/prepare-smoke.py smoke-app
       - run: python3 smoke-app/tools/bootstrap_wrapper.py

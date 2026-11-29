@@ -34,3 +34,6 @@ python tools/enforce.py run test
 python /skill/scripts/learn.py --project ./MyApp finish
 ```
 For a skill-only task use `finish --required skill-check,learning-tests` after actual checks. Do not use custom gate names to evade Android gates on app work. For a project with no changes still record requested review checks. Never use arbitrary success commands as substitute for real tests. For an unresolved environmental blocker use `blocked --reason ...`; resume with `start` or continue open session as appropriate.
+
+## CI environment regression (CI-001)
+Before any sdkmanager invocation on a GitHub-hosted runner, explicitly provision Android command-line tools with a SHA-pinned setup action, accept required SDK licenses, and verify sdkmanager and the requested platform/build tools. Never rely on the runner's implicit PATH. Both the skill workflow and generated-project workflow must pass scripts/check-ci-sdk.py. See learning/ci-incidents.md for the incident and observed validation status.

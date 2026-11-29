@@ -19,6 +19,7 @@ for f in (res/'layout').glob('*.xml'):
     t=f.read_text(); assert not re.search(r'"#[0-9a-fA-F]{6,8}"',t); assert not re.search(r'"[1-9][0-9]*(dp|sp)"',t)
     for value in re.findall(r'android:text="([^"]+)"',t): assert value.startswith('@string/'), (f,value)
 for path in re.findall(r'`(references/[^`]+)`',(r/'SKILL.md').read_text()): assert (r/path).is_file(),path
+subprocess.run([sys.executable,str(r/'scripts/check-ci-sdk.py')],check=True)
 with tempfile.TemporaryDirectory() as td:
     out=Path(td)/'demo'; subprocess.run([sys.executable,str(r/'scripts/generate-project.py'),str(out),'--package','com.example.relocated','--name','Example'],check=True)
     assert (out/'app/src/main/java/com/example/relocated/MainActivity.java').is_file()
