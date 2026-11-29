@@ -22,6 +22,9 @@ Read `references/autonomous.md` before every edit. Record scoped project memory 
 ## P0 — Test quality generation and exact JVM API index
 Read `references/test-quality-api.md`. Generate fresh JaCoCo and PIT reports via fixed coverage and mutation gates; use the explicit reviewed test profile, never fake or silently narrow scope. Require report hashes at completion. Index actual AAR/JAR declarations, JVM descriptors, generic signature attributes and declared exceptions; check exact owner/name/descriptor before using unfamiliar methods. Index data does not prove source-level accessibility, overload resolution or runtime compatibility; the actual compiler remains mandatory.
 
+## P0 — Cross-project learning closure and visual evidence
+Read `references/learning-closure.md`. P0 cross-project learning closure: read references/learning-closure.md before every task, including direct GitHub/API edits. Explicitly record all known independent failures, user-reported mismatches, and regressions. Reuse applicable shared rules before implementation. A verified portable fix must be promoted into the shared skill with real evidence and preventive fixtures; unresolved incidents remain blocked, never marked verified. The independent CI learning-closure job validates a committed source-bound handoff against an immutable skill checkout. Passing CI is not proof of truthful reporting or pixel equivalence; require owner-protected checks and independent review.
+
 ## Standard workflow
 1. Inspect the project and requirements. Preserve existing application ID, data, signing, architecture, and build constraints. For new projects run `python scripts/generate-project.py OUTPUT --package com.example.app --name Example`.
 2. Read `references/build.md`, `references/design.md`, `references/appearance.md` and `references/quality.md`. Use `starter/` as the canonical template; remove sample UI unrelated to requirements while preserving design and appearance infrastructure.

@@ -45,6 +45,135 @@
           "regression_gate": "check-ci-emulator.py: PASS CI-003"
         }
       ]
+    },
+    {
+      "id": "ci-004-backup-policy",
+      "status": "verified",
+      "rule": "For an explicit no-backup policy, preserve allowBackup=false and configure both API 23–30 fullBackupContent and API 31+ dataExtractionRules; verify both XML forms. Do not impose opt-out when requirements permit backup.",
+      "scope": "Starter backup opt-out configuration; not OEM restore behavior",
+      "versions": "minSdk 23 / compileSdk 35",
+      "evidence": [
+        {
+          "ref": "github-actions:46292344547",
+          "verified_at": "2026-11-29",
+          "gate": "full skill CI",
+          "regression_gate": "check-backup-policy.py"
+        }
+      ]
+    },
+    {
+      "id": "ci-005-synthetic-freshness",
+      "status": "verified",
+      "rule": "Set deterministic timestamps for positive synthetic freshness fixtures and retain deliberately stale negatives; never artificially change timestamps of real generated test reports.",
+      "scope": "Synthetic test-report fixtures",
+      "versions": "Python 3.12 / JaCoCo / PIT",
+      "evidence": [
+        {
+          "ref": "github-actions:46298981380",
+          "verified_at": "2026-11-29",
+          "gate": "full skill CI",
+          "regression_gate": "test-quality-api.py"
+        }
+      ]
+    },
+    {
+      "id": "android-pdf-document-lifecycle",
+      "status": "verified",
+      "rule": "Do not use PdfDocument as an AutoCloseable resource; explicitly finish every started page and close the document in finally. Inspect exact platform type declarations before using try-with-resources.",
+      "scope": "Android android.graphics.pdf.PdfDocument creation; not PdfRenderer",
+      "versions": "Android SDK 35 / minSdk 23 / Java 8",
+      "evidence": [
+        {
+          "ref": "github-actions:46297032745",
+          "verified_at": "2026-11-29T18:51:23Z",
+          "gate": "assembleDebug, Lint and connectedDebugAndroidTest",
+          "regression_gate": "PdfFeatureTest.textExportAndPageRendering"
+        }
+      ]
+    },
+    {
+      "id": "android-recycled-async-binding",
+      "status": "verified",
+      "rule": "Do not capture mutable adapter positions for async results. Use a unique binding generation, invalidate on rebind/recycle, check current adapter position on the UI thread, and release stale bitmaps. Test same-position rebind, different-position rebind, recycle and cancellation.",
+      "scope": "Asynchronous RecyclerView rendering",
+      "versions": "AndroidX RecyclerView 1.4.0 / Java 8",
+      "evidence": [
+        {
+          "ref": "github-actions:46297032745",
+          "verified_at": "2026-11-29T18:51:23Z",
+          "gate": "lintDebug, JUnit, connectedDebugAndroidTest",
+          "regression_gate": "PageRenderBindingTest.rebindInvalidatesOldRequest and recycleInvalidatesRequest"
+        }
+      ]
+    },
+    {
+      "id": "android-text-scaling-cards",
+      "status": "verified",
+      "rule": "Use wrap_content or adaptive constraints plus semantic minimum heights for text-bearing cards. Avoid hard maximum line limits when essential labels must remain readable. Run strict design audit and test enlarged fonts on devices.",
+      "scope": "Text-bearing Material layouts; static risk check only",
+      "versions": "Material 1.14.0 / XML Views",
+      "evidence": [
+        {
+          "ref": "github-actions:46299062479",
+          "verified_at": "2026-11-29",
+          "gate": "strict design audit passed before separate resource failure",
+          "regression_gate": "design_audit.py --strict"
+        },
+        {
+          "ref": "github-actions:46299846270",
+          "verified_at": "2026-11-29T19:21:09Z",
+          "gate": "build and device suite",
+          "regression_gate": "strict design audit"
+        }
+      ]
+    },
+    {
+      "id": "android-themed-vector-fallback",
+      "status": "verified",
+      "rule": "Inspect vector fallback compatibility for minSdk below 24; use support-library vector configuration and compatible path features, intrinsic dimensions, theme-aware colors, or version-qualified alternatives. Do not let Gradle rasterize unresolved theme references. Retain Lint and real resource compilation.",
+      "scope": "Android vector resources, especially evenOdd and API 23",
+      "versions": "AGP 8.7.3 / minSdk 23",
+      "evidence": [
+        {
+          "ref": "github-actions:46299846270",
+          "verified_at": "2026-11-29T19:21:09Z",
+          "gate": "mergeDebugResources, assemble, Lint and API35 device suite",
+          "regression_gate": "real resource compilation; API23 device rendering not yet tested"
+        }
+      ]
+    },
+    {
+      "id": "ui-reference-fidelity",
+      "status": "pending",
+      "rule": "When reference mockups are supplied, inventory each screen and state before changes. Preserve hierarchy, geometry, themes, typography and navigation. Capture actual device images and review differences against originals; build success alone is insufficient.",
+      "scope": "Reference-driven UI changes",
+      "versions": "Material Views / RTL / light and dark",
+      "evidence": [
+        {
+          "ref": "github-actions:46299846270",
+          "gate": "build and instrumentation passed; visual evidence invalid",
+          "regression_gate": "visual evidence and independent comparison pending"
+        }
+      ]
+    },
+    {
+      "id": "ui-screenshot-artifact-integrity",
+      "status": "pending",
+      "rule": "Capture device screenshots using a test-owned path or transport that survives cleanup; validate PNG content, CRC, dimensions, decoded rows and distinct images before publishing. Reject errors disguised as images. Validate capture transport on the target emulator before marking the incident resolved.",
+      "scope": "UI screenshot CI artifacts",
+      "versions": "Android emulator API 35 / ADB / Gradle instrumentation",
+      "evidence": [
+        {
+          "ref": "github-actions:46299846270",
+          "gate": "artifact 15326190133 contained error text rather than PNG",
+          "regression_gate": "PNG content negative fixtures"
+        },
+        {
+          "ref": "github-actions:46300612175",
+          "gate": "replacement shell capture failed",
+          "regression_gate": "real capture transport still unresolved"
+        }
+      ]
     }
   ]
 }

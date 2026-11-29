@@ -42,3 +42,5 @@ subprocess.run([sys.executable,str(r/"scripts/test-release.py")],check=True)
 subprocess.run([sys.executable,str(r/"scripts/test-autonomous.py")],check=True)
 
 subprocess.run([sys.executable,str(r/"scripts/test-quality-api.py")],check=True)
+
+subprocess.run([sys.executable,str(r/'scripts/test-learning-closure.py')],check=True)

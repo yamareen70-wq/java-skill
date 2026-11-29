@@ -37,3 +37,6 @@ For a skill-only task use `finish --required skill-check,learning-tests` after a
 
 ## CI environment regression (CI-001)
 Before any sdkmanager invocation on a GitHub-hosted runner, explicitly provision Android command-line tools with a SHA-pinned setup action, accept required SDK licenses, and verify sdkmanager and the requested platform/build tools. Never rely on the runner's implicit PATH. Both the skill workflow and generated-project workflow must pass scripts/check-ci-sdk.py. See learning/ci-incidents.md for the incident and observed validation status.
+
+## Remote edits and mandatory promotion
+P0 cross-project learning closure: read references/learning-closure.md before every task, including direct GitHub/API edits. Explicitly record all known independent failures, user-reported mismatches, and regressions. Reuse applicable shared rules before implementation. A verified portable fix must be promoted into the shared skill with real evidence and preventive fixtures; unresolved incidents remain blocked, never marked verified. The independent CI learning-closure job validates a committed source-bound handoff against an immutable skill checkout. Passing CI is not proof of truthful reporting or pixel equivalence; require owner-protected checks and independent review.

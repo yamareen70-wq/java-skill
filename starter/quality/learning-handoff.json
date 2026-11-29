@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "status": "blocked",
+  "skill_revision": "",
+  "source_digest": "",
+  "task": "",
+  "reviewed_areas": [],
+  "incidents": [],
+  "no_incidents_reason": "",
+  "visual": {
+    "required": false,
+    "reason": "",
+    "states": []
+  }
+}

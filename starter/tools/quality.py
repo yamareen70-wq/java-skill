@@ -23,6 +23,19 @@ def resource_api_errors(root, folder, min_sdk):
                 errors.append(f'{attr} requires API {level} (resource API {api})')
     return errors
 
+def portable_java_errors(text):
+    """Narrow guard for a known platform type. Compiler is still authoritative."""
+    return ['PdfDocument is not AutoCloseable; finish pages and close in finally'] if re.search(r'\\btry\\s*\\(\\s*(?:final\\s+)?(?:android\\.graphics\\.pdf\\.)?PdfDocument\\s+\\w+\\s*=', text) else []
+
+def vector_fallback_errors(root, folder, min_sdk, gradle):
+    version=re.search(r'(?:^|-)v(\\d+)(?:-|$)',folder)
+    if root.tag!='vector' or max(min_sdk,int(version.group(1)) if version else 0)>=24:return []
+    has_even_odd=any(n.get(A+'fillType')=='evenOdd' for n in root.iter())
+    if not has_even_odd:return []
+    dynamic=any(v.startswith(('@dimen/','?attr/','?android:attr/')) for n in root.iter() for v in n.attrib.values())
+    support=re.search(r'vectorDrawables\\.useSupportLibrary\\s*(?:=\\s*)?true\\b',gradle)
+    return ['API<24 vector evenOdd with theme/dimension references risks unsupported raster fallback; use compatible paths, qualified resources or verified support-library vector configuration'] if dynamic and not support else []
+
 def report(p):
     errors=[]
     def err(f,msg): errors.append(f'{f.relative_to(p)}: {msg}')
@@ -36,7 +49,7 @@ def report(p):
         for f in res.rglob('*.xml'):
             try:root=ET.parse(f).getroot()
             except ET.ParseError as e:err(f,str(e));continue
-            for message in resource_api_errors(root, f.parent.name, min_sdk):err(f,message)
+            for message in resource_api_errors(root, f.parent.name, min_sdk)+vector_fallback_errors(root,f.parent.name,min_sdk,build_text):err(f,message)
             if not f.parent.name.startswith('layout'):continue
             for n in root.iter():
                 if n.tag in LEGACY:err(f,'legacy widget '+n.tag)
@@ -62,6 +75,8 @@ def report(p):
     for f in p.glob('**/src/main/java/**/*.java'):
         if 'build' in f.parts:continue
         t=f.read_text(encoding='utf-8')
+        if 'import android.graphics.pdf.PdfDocument;' in t or 'android.graphics.pdf.PdfDocument' in t:
+            for message in portable_java_errors(t):err(f,message)
         for m in re.finditer(r'\b(?:setText|setHint|setContentDescription|setTitle|setMessage)\s*\(\s*"(?:[^"\\]|\\.)+"',t):err(f,'probable literal display text at line '+str(t.count('\n',0,m.start())+1))
         for m in re.finditer(r'\bColor\.parseColor\s*\(\s*"#',t):err(f,'literal Java color at line '+str(t.count('\n',0,m.start())+1))
     return errors

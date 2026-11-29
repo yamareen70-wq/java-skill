@@ -33,3 +33,8 @@
 - Observed in [PDF Reader run 46298684942](https://github.com/yamareen70-wq/Alaram-gpt/actions/runs/46298684942), pinned skill 744b8cd673ba50732ccda52f0156af616c4a2431: test-quality-api.py failed with Stale report for a freshly generated synthetic JaCoCo XML fixture.
 - Immediate file writes can have a filesystem mtime earlier than a nanosecond wall-clock sample. Make positive fixture timestamps deterministic using explicit os.utime after gate start for coverage and mutation. Preserve negative stale-file test and production check exactly; do not apply artificial timestamps to real Gradle reports.
 - Status: correction committed; pending actual skill CI and downstream verification.
+
+## Shared learning promotion audit — downstream incidents
+- CI-004: full starter CI 46292344547 passed after legacy backup rules; device backup/restore not claimed. CI-005: full skill CI 46298981380 and downstream skill check passed with deterministic synthetic timestamps.
+- Portable lessons promoted: PdfDocument lifecycle and asynchronous RecyclerView binding (run 46297032745 passed), adaptive text heights and themed vector fallback (run 46299846270 passed). Their bounded evidence is in lessons.json. Android API23 device rendering and enlarged-font visual review remain outside verified scope.
+- Reference fidelity and screenshot transport are open: screenshot artifact 15326190133 was invalid despite successful CI, and run 46300612175 failed at the replacement capture. Keep both lessons pending and enforce the prevention policy now; do not invent a successful comparison. New executable PNG validation and handoff fixtures require fresh skill CI. No private document content is promoted.

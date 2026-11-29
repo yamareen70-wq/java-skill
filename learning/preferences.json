@@ -34,6 +34,13 @@
       "value": "Mandatory P0 learning and independent verification; preserve explicit preferences and never bypass failed gates",
       "scope": "skill",
       "source": "Explicit user request",
+      "status": "superseded"
+    },
+    {
+      "key": "workflow.enforcement",
+      "value": "Mandatory P0 self-learning on every edit, including direct repository/API changes. Record every known incident, promote all verified reusable fixes into the shared skill with executable regression evidence, persist explicit preferences, reject stale or unresolved completion, and require independent CI learning closure. Never bypass checks.",
+      "scope": "skill",
+      "source": "Explicit user request to integrate lessons and ensure mandatory learning",
       "status": "active"
     }
   ]
