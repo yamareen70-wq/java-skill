@@ -25,15 +25,15 @@ def resource_api_errors(root, folder, min_sdk):
 
 def portable_java_errors(text):
     """Narrow guard for a known platform type. Compiler is still authoritative."""
-    return ['PdfDocument is not AutoCloseable; finish pages and close in finally'] if re.search(r'\\btry\\s*\\(\\s*(?:final\\s+)?(?:android\\.graphics\\.pdf\\.)?PdfDocument\\s+\\w+\\s*=', text) else []
+    return ['PdfDocument is not AutoCloseable; finish pages and close in finally'] if re.search(r'\btry\s*\(\s*(?:final\s+)?(?:android\.graphics\.pdf\.)?PdfDocument\s+\w+\s*=', text) else []
 
 def vector_fallback_errors(root, folder, min_sdk, gradle):
-    version=re.search(r'(?:^|-)v(\\d+)(?:-|$)',folder)
+    version=re.search(r'(?:^|-)v(\d+)(?:-|$)',folder)
     if root.tag!='vector' or max(min_sdk,int(version.group(1)) if version else 0)>=24:return []
     has_even_odd=any(n.get(A+'fillType')=='evenOdd' for n in root.iter())
     if not has_even_odd:return []
     dynamic=any(v.startswith(('@dimen/','?attr/','?android:attr/')) for n in root.iter() for v in n.attrib.values())
-    support=re.search(r'vectorDrawables\\.useSupportLibrary\\s*(?:=\\s*)?true\\b',gradle)
+    support=re.search(r'vectorDrawables\.useSupportLibrary\s*(?:=\s*)?true\b',gradle)
     return ['API<24 vector evenOdd with theme/dimension references risks unsupported raster fallback; use compatible paths, qualified resources or verified support-library vector configuration'] if dynamic and not support else []
 
 def report(p):
