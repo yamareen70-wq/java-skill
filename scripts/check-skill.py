@@ -20,6 +20,7 @@ for f in (res/'layout').glob('*.xml'):
     for value in re.findall(r'android:text="([^"]+)"',t): assert value.startswith('@string/'), (f,value)
 for path in re.findall(r'`(references/[^`]+)`',(r/'SKILL.md').read_text()): assert (r/path).is_file(),path
 subprocess.run([sys.executable,str(r/'scripts/check-ci-sdk.py')],check=True)
+subprocess.run([sys.executable,str(r/'scripts/test-resource-api.py')],check=True)
 with tempfile.TemporaryDirectory() as td:
     out=Path(td)/'demo'; subprocess.run([sys.executable,str(r/'scripts/generate-project.py'),str(out),'--package','com.example.relocated','--name','Example'],check=True)
     assert (out/'app/src/main/java/com/example/relocated/MainActivity.java').is_file()

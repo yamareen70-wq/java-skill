@@ -46,3 +46,13 @@ jobs:
           api-level: 35
           arch: x86_64
           script: python3 smoke-app/tools/ci-build.py device
+      - name: Preserve Lint diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: android-lint-diagnostics
+          path: |
+            smoke-app/app/build/reports/lint-results-*
+            smoke-app/app/build/intermediates/lint_intermediate_text_report/**/lint-results-*.txt
+          if-no-files-found: ignore
+          retention-days: 7

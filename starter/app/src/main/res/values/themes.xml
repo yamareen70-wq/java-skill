@@ -43,7 +43,6 @@
         <item name="android:statusBarColor">@color/palette_sky_background</item>
         <item name="android:navigationBarColor">@color/palette_sky_background</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
     </style>
     <style name="Theme.App.Palette.SlateRose" parent="Theme.App.Base">
         <item name="colorPrimary">@color/role_slate_rose_color_primary</item>
@@ -84,7 +83,6 @@
         <item name="android:statusBarColor">@color/palette_slate_rose_background</item>
         <item name="android:navigationBarColor">@color/palette_slate_rose_background</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
     </style>
     <style name="Theme.App.Palette.BerryNight" parent="Theme.App.Base">
         <item name="colorPrimary">@color/role_berry_night_color_primary</item>
@@ -125,7 +123,6 @@
         <item name="android:statusBarColor">@color/palette_berry_night_background</item>
         <item name="android:navigationBarColor">@color/palette_berry_night_background</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
     </style>
     <style name="Theme.App.Palette.NeonViolet" parent="Theme.App.Base">
         <item name="colorPrimary">@color/role_neon_violet_color_primary</item>
@@ -166,7 +163,6 @@
         <item name="android:statusBarColor">@color/palette_neon_violet_background</item>
         <item name="android:navigationBarColor">@color/palette_neon_violet_background</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
     </style>
     <style name="Theme.App.Palette.PureBlack" parent="Theme.App.Base">
         <item name="colorPrimary">@color/role_pure_black_color_primary</item>
@@ -207,7 +203,6 @@
         <item name="android:statusBarColor">@color/palette_pure_black_background</item>
         <item name="android:navigationBarColor">@color/palette_pure_black_background</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
     </style>
     <style name="Theme.App.Palette.OceanBlue" parent="Theme.App.Base">
         <item name="colorPrimary">@color/role_ocean_blue_color_primary</item>
@@ -248,7 +243,6 @@
         <item name="android:statusBarColor">@color/palette_ocean_blue_background</item>
         <item name="android:navigationBarColor">@color/palette_ocean_blue_background</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
     </style>
     <style name="Theme.App.Palette.Leaf" parent="Theme.App.Base">
         <item name="colorPrimary">@color/role_leaf_color_primary</item>
@@ -289,7 +283,6 @@
         <item name="android:statusBarColor">@color/palette_leaf_background</item>
         <item name="android:navigationBarColor">@color/palette_leaf_background</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
     </style>
     <style name="Theme.App.Palette.CharcoalBlue" parent="Theme.App.Base">
         <item name="colorPrimary">@color/role_charcoal_blue_color_primary</item>
@@ -330,7 +323,6 @@
         <item name="android:statusBarColor">@color/palette_charcoal_blue_background</item>
         <item name="android:navigationBarColor">@color/palette_charcoal_blue_background</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
     </style>
     <style name="Theme.App.Palette.AmberNavy" parent="Theme.App.Base">
         <item name="colorPrimary">@color/role_amber_navy_color_primary</item>
@@ -371,7 +363,6 @@
         <item name="android:statusBarColor">@color/palette_amber_navy_background</item>
         <item name="android:navigationBarColor">@color/palette_amber_navy_background</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
     </style>
     <style name="Theme.App.Palette.BerryDay" parent="Theme.App.Base">
         <item name="colorPrimary">@color/role_berry_day_color_primary</item>
@@ -412,7 +403,6 @@
         <item name="android:statusBarColor">@color/palette_berry_day_background</item>
         <item name="android:navigationBarColor">@color/palette_berry_day_background</item>
         <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
     </style>
     <style name="Theme.App.Palette.JadeNight" parent="Theme.App.Base">
         <item name="colorPrimary">@color/role_jade_night_color_primary</item>
@@ -453,7 +443,6 @@
         <item name="android:statusBarColor">@color/palette_jade_night_background</item>
         <item name="android:navigationBarColor">@color/palette_jade_night_background</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
     </style>
     <style name="Theme.App.Palette.ForestNight" parent="Theme.App.Base">
         <item name="colorPrimary">@color/role_forest_night_color_primary</item>
@@ -494,6 +483,5 @@
         <item name="android:statusBarColor">@color/palette_forest_night_background</item>
         <item name="android:navigationBarColor">@color/palette_forest_night_background</item>
         <item name="android:windowLightStatusBar">false</item>
-        <item name="android:windowLightNavigationBar">false</item>
     </style>
 </resources>

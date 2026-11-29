@@ -8,14 +8,35 @@ TOOLS='{http://schemas.android.com/tools}'
 HEX=re.compile(r'^#[0-9a-fA-F]{3,8}$')
 SIZE=re.compile(r'^-?(?:\d+(?:\.\d+)?|\.\d+)(dp|sp|dip|px|pt|mm|in)$')
 LEGACY={'Button','EditText','CheckBox','RadioButton','Switch','ToggleButton','Spinner','ImageButton','TextView','android.widget.Button','android.widget.EditText','android.widget.CheckBox','android.widget.RadioButton','android.widget.Switch','android.widget.TextView','androidx.appcompat.widget.AppCompatButton','androidx.appcompat.widget.AppCompatEditText'}
+def resource_api_errors(root, folder, min_sdk):
+    """Known framework attributes; Android Lint remains the full API authority."""
+    version = re.search(r'(?:^|-)v(\d+)(?:-|$)', folder)
+    api = max(min_sdk, int(version.group(1)) if version else 0)
+    required = {'android:windowLightNavigationBar': 27, 'android:windowLightStatusBar': 23}
+    errors = []
+    for node in root.iter():
+        name = node.get('name') if node.tag == 'item' else None
+        if name in required and api < required[name]:
+            errors.append(f'{name} requires API {required[name]} (resource API {api})')
+        for attr, level in required.items():
+            if A+attr.split(':',1)[1] in node.attrib and api < level:
+                errors.append(f'{attr} requires API {level} (resource API {api})')
+    return errors
+
 def report(p):
     errors=[]
     def err(f,msg): errors.append(f'{f.relative_to(p)}: {msg}')
     for res in sorted(p.glob('**/src/main/res')):
         if any(x in {'build','.gradle'} for x in res.parts):continue
+        module = res.parents[2]
+        gradle = module/'build.gradle'
+        build_text = gradle.read_text(encoding='utf-8') if gradle.is_file() else ''
+        match = re.search(r'\bminSdk(?:Version)?\s*(?:=\s*)?(\d+)\b', build_text)
+        min_sdk = int(match.group(1)) if match else 23
         for f in res.rglob('*.xml'):
             try:root=ET.parse(f).getroot()
             except ET.ParseError as e:err(f,str(e));continue
+            for message in resource_api_errors(root, f.parent.name, min_sdk):err(f,message)
             if not f.parent.name.startswith('layout'):continue
             for n in root.iter():
                 if n.tag in LEGACY:err(f,'legacy widget '+n.tag)

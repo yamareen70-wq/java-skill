@@ -1,6 +1,7 @@
 package skill.template;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
+import android.os.Build;
 import android.view.View;
 import android.widget.LinearLayout;
 import androidx.appcompat.app.AppCompatActivity;
@@ -41,6 +42,10 @@ public class MainActivity extends AppCompatActivity {
         boolean lightIcons=ColorUtils.calculateLuminance(surface)<0.5;
         bars.setAppearanceLightStatusBars(!lightIcons);
         bars.setAppearanceLightNavigationBars(!lightIcons);
+        // API 23-25 cannot display dark navigation icons. Keep white icons legible.
+        if (Build.VERSION.SDK_INT < 26 && !lightIcons) {
+            getWindow().setNavigationBarColor(ContextCompat.getColor(this,R.color.palette_ink_dark));
+        }
         ViewCompat.requestApplyInsets(root);
         MaterialButtonToggleGroup themes=findViewById(R.id.theme_group);
         int m=appearance.mode();

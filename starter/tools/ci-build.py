@@ -11,6 +11,15 @@ for gate in sys.argv[1:]:
     if gate in ('coverage','mutation'):
         from test_quality import clear as clear_quality,check as check_quality
         quality_started=clear_quality(P,gate)
-    subprocess.run(command(P)+args(gate),cwd=P,check=True)
+    try:
+        subprocess.run(command(P)+args(gate),cwd=P,check=True)
+    except subprocess.CalledProcessError:
+        if gate in ('lint','release-lint'):
+            variant='debug' if gate=='lint' else 'release'
+            reports=sorted((P/'app/build').rglob(f'lint-results-{variant}.txt'))
+            for report in reports:
+                print(f'--- Full Lint report: {report.relative_to(P)} ---',flush=True)
+                print(report.read_text(encoding='utf-8',errors='replace'),flush=True)
+        raise
     if started is not None:check(P,gate,started)
     if gate in ('coverage','mutation'):check_quality(P,gate,quality_started)
