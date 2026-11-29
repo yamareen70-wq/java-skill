@@ -22,6 +22,7 @@ for path in re.findall(r'`(references/[^`]+)`',(r/'SKILL.md').read_text()): asse
 subprocess.run([sys.executable,str(r/'scripts/check-ci-sdk.py')],check=True)
 subprocess.run([sys.executable,str(r/'scripts/test-resource-api.py')],check=True)
 subprocess.run([sys.executable,str(r/'scripts/check-ci-emulator.py')],check=True)
+subprocess.run([sys.executable,str(r/'scripts/check-backup-policy.py')],check=True)
 with tempfile.TemporaryDirectory() as td:
     out=Path(td)/'demo'; subprocess.run([sys.executable,str(r/'scripts/generate-project.py'),str(out),'--package','com.example.relocated','--name','Example'],check=True)
     assert (out/'app/src/main/java/com/example/relocated/MainActivity.java').is_file()

@@ -4,6 +4,11 @@ The previously local-only reports below are historical. [Run 46290462196](https:
 
 Full Lint reports from [run 46284249123](https://github.com/yamareen70-wq/java-skill/actions/runs/46284249123/artifacts/15319503024) show 0 errors and 104 warnings in both variants: 46 color tokens, 17 dimensions, 39 styles intentionally reusable; one missing app icon and one backup configuration warning. Keep reusable resources and Lint enabled. This revision adds a template launcher icon and explicit backup exclusions; those changes need fresh CI verification. See learning/ci-incidents.md for verified lessons and pending review. Actual host hooks and comprehensive device/visual testing remain unverified.
 
+
+## Follow-up CI evidence
+
+[Run 46291437905](https://github.com/yamareen70-wq/java-skill/actions/runs/46291437905), commit `f3f553b243bcb1fd57d503c53e776c46e56f8a93`, passed all gates including the Android 15 instrumentation test. [Full Lint reports](https://github.com/yamareen70-wq/java-skill/actions/runs/46291437905/artifacts/15322127194) were inspected: both Debug and Release contain 0 errors and 103 warnings (102 reusable resources, 1 legacy backup rule warning). The icon warning disappeared. A legacy backup XML rule and preventive checker are now added; fresh CI is required before confirming this change. No warning suppression, SDK upgrades or resource deletions. Real backup/restore and all API-level device testing remain outside the current smoke evidence.
+
 ---
 
 ## Historical local validation (superseded for gates verified above)
