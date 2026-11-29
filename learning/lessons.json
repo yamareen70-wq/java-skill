@@ -15,6 +15,21 @@
           "regression_gate": "check-ci-sdk.py: PASS CI-001"
         }
       ]
+    },
+    {
+      "id": "ci-002-resource-api",
+      "status": "verified",
+      "rule": "Guard version-specific framework XML attributes using compatible resources or compatibility APIs; run Debug and Release Lint without suppressing NewApi.",
+      "scope": "Android XML resources and system bar appearance; static compatibility only",
+      "versions": "minSdk 23 / compileSdk 35 / Material 1.14.0",
+      "evidence": [
+        {
+          "ref": "github-actions:46284249123",
+          "verified_at": "2026-11-29T16:44:35Z",
+          "gate": "lintDebug and lintRelease",
+          "regression_gate": "test-resource-api.py: PASS CI-002"
+        }
+      ]
     }
   ]
 }
