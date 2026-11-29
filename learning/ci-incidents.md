@@ -28,3 +28,8 @@
 - Follow-up evidence: [run 46291437905](https://github.com/yamareen70-wq/java-skill/actions/runs/46291437905), commit `f3f553b243bcb1fd57d503c53e776c46e56f8a93`, passed every CI gate including the API 35 emulator. Both XML Lint reports (artifact 15322127194) record 0 errors, 103 warnings: 102 intentional UnusedResources and 1 DataExtractionRules. MissingApplicationIcon is resolved. The remaining warning specifically requests android:fullBackupContent for API 23–30.
 - Follow-up fix: declare legacy full-backup-content XML excluding all nine domains, alongside Android 12+ extraction rules and allowBackup=false. Add a starter-only policy check covering both resource formats and negative fixtures. Do not impose opt-out on apps whose explicit requirements permit backup; review both API formats if policy changes.
 - Status: legacy fix pending fresh CI; actual backup/restore behaviour on older and manufacturer devices remains untested.
+
+## CI-005 — quality test fixture timestamp race
+- Observed in [PDF Reader run 46298684942](https://github.com/yamareen70-wq/Alaram-gpt/actions/runs/46298684942), pinned skill 744b8cd673ba50732ccda52f0156af616c4a2431: test-quality-api.py failed with Stale report for a freshly generated synthetic JaCoCo XML fixture.
+- Immediate file writes can have a filesystem mtime earlier than a nanosecond wall-clock sample. Make positive fixture timestamps deterministic using explicit os.utime after gate start for coverage and mutation. Preserve negative stale-file test and production check exactly; do not apply artificial timestamps to real Gradle reports.
+- Status: correction committed; pending actual skill CI and downstream verification.

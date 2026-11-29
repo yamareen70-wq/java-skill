@@ -53,11 +53,14 @@ public class Demo<T> extends Parent implements Contract {
     q=p/'quality/test-quality.json';q.parent.mkdir();cfg={'schema':1,'coverage':{'minimum':.8},'mutation':{'minimum':.6,'target_classes':['demo.Demo'],'target_tests':['demo.DemoTest']}};q.write_text(json.dumps(cfg));assert profile(p)==cfg
     def write(kind,xml):
         f=path(p,kind);f.parent.mkdir(parents=True,exist_ok=True);f.write_text(xml);return f
-    cov='<report><counter type="LINE" missed="2" covered="8"/></report>';start=clear(p,'coverage');rejects(lambda:check(p,'coverage',start));f=write('coverage',cov);r=check(p,'coverage',start);assert r['score']==.8
+    # Synthetic positive fixtures use an explicit timestamp newer than the gate start.
+    # Filesystem clock granularity can otherwise make an immediate write appear stale.
+    # Keep the deliberately stale negative fixture and production freshness gate unchanged.
+    cov='<report><counter type="LINE" missed="2" covered="8"/></report>';start=clear(p,'coverage');rejects(lambda:check(p,'coverage',start));f=write('coverage',cov);os.utime(f,ns=(start+1000000000,start+1000000000));r=check(p,'coverage',start);assert r['score']==.8
     f.write_text(cov+'\n');assert check(p,'coverage')['sha256']!=r['sha256'];os.utime(f,ns=(1,1));rejects(lambda:check(p,'coverage',start));write('coverage',cov.replace('covered="8"','covered="1"'));rejects(lambda:check(p,'coverage'))
     def mut(status,cls='demo.Demo'):return '<mutation status="'+status+'"><mutatedClass>'+cls+'</mutatedClass></mutation>'
     def report(*rows):return '<mutations>'+''.join(rows)+'</mutations>'
-    start=clear(p,'mutation');write('mutation',report(mut('KILLED'),mut('KILLED'),mut('SURVIVED')));assert check(p,'mutation',start)['score']==2/3
+    start=clear(p,'mutation');f=write('mutation',report(mut('KILLED'),mut('KILLED'),mut('SURVIVED')));os.utime(f,ns=(start+1000000000,start+1000000000));assert check(p,'mutation',start)['score']==2/3
     for rows in [(),(mut('SURVIVED'),),(mut('KILLED','wrong.Demo'),),(mut('KILLED'),mut('TIMED_OUT'))]:
         write('mutation',report(*rows));rejects(lambda:check(p,'mutation'))
     cfg['coverage']['minimum']=-1;q.write_text(json.dumps(cfg));rejects(lambda:profile(p))
